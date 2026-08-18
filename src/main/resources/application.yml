@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: TravelEase-Booking-Extract
+  datasource:
+    url: jdbc:mysql://localhost:3306/travelease?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  ai:
+    openai:
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+      api-key: ${GEMINI_API_KEY}
+      chat:
+        options:
+          model: gemini-2.0-flash
+          temperature: 0.1
+          top-p: 0.9
+
+server:
+  port: 8080
